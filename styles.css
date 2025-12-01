@@ -1,0 +1,203 @@
+@font-face {
+    font-family: 'BaselGrotesk';
+    src: url('fonts/BaselGrotesk-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::selection {
+    background: #ffffff;
+    color: #000000;
+}
+
+::-moz-selection {
+    background: #ffffff;
+    color: #000000;
+}
+
+body {
+    font-family: 'BaselGrotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #000000;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    --active-color: #9900ff;
+}
+
+body.inverted {
+    background: #ffffff;
+    color: #000000;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-section {
+    text-align: center;
+    padding-top: 60px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#textInput1,
+#textInput2 {
+    font-family: 'BaselGrotesk', sans-serif;
+    width: 240px;
+    padding: 16px 20px;
+    font-size: 1.2rem;
+    background: #000000;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    text-align: center;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+#textInput1:focus,
+#textInput2:focus {
+    outline: none;
+    border-color: #ffffff;
+}
+
+body.inverted #textInput1,
+body.inverted #textInput2 {
+    background: #ffffff;
+    border: 1px solid #000000;
+    color: #000000;
+}
+
+body.inverted #textInput1:focus,
+body.inverted #textInput2:focus {
+    border-color: #000000;
+}
+
+#playButton {
+    font-family: 'BaselGrotesk', sans-serif;
+    padding: 16px 32px;
+    font-size: 1.2rem;
+    background: #000000;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    box-sizing: border-box;
+    width: 120px;
+}
+
+#playButton:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+body.inverted #playButton {
+    background: #ffffff;
+    border: 1px solid #000000;
+    color: #000000;
+}
+
+body.inverted #playButton:hover {
+    background: #000000;
+    color: #ffffff;
+}
+
+.display-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 20px;
+    flex: 1;
+}
+
+.character {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 4px;
+    padding: 0;
+    background: transparent;
+    transition: background-color 0.3s ease;
+}
+
+body.inverted .character {
+    background: transparent;
+}
+
+.tile {
+    width: 48px;
+    height: 48px;
+    position: relative;
+    background: transparent;
+    transition: background-color 0.3s ease;
+}
+
+body.inverted .tile {
+    background: transparent;
+}
+
+.hand {
+    position: absolute;
+    background: var(--active-color);
+    height: 2px;
+    top: calc(50% - 1px);
+    left: calc(50% - 1px);
+    transform-origin: 1px 1px;
+    transition: background-color 0.3s ease;
+}
+
+.hand.active {
+    background: var(--active-color);
+}
+
+body.inverted .hand {
+    background: var(--active-color);
+}
+
+body.inverted .hand.active {
+    background: var(--active-color);
+}
+
+@media (max-width: 768px) {
+    #textInput1,
+    #textInput2 {
+        width: 180px;
+        font-size: 1rem;
+        padding: 12px 16px;
+    }
+    
+    #playButton {
+        font-size: 1rem;
+        padding: 12px 24px;
+    }
+    
+    .tile {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .character {
+        padding: 12px;
+    }
+}
+
